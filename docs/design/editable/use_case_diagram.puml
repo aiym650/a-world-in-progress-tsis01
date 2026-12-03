@@ -1,0 +1,28 @@
+@startuml
+left to right direction
+
+actor Visitor
+
+rectangle "A World in Progress" {
+    usecase "View Home Page" as UC1
+    usecase "Read About Me" as UC2
+    usecase "View Education" as UC3
+    usecase "Explore Projects" as UC4
+    usecase "View Achievements" as UC5
+    usecase "Explore Interests" as UC6
+    usecase "View Future Goals" as UC7
+    usecase "Open Contact Links" as UC8
+    usecase "Switch Language\n(KZ / RU / EN)" as UC9
+}
+
+Visitor --> UC1
+Visitor --> UC2
+Visitor --> UC3
+Visitor --> UC4
+Visitor --> UC5
+Visitor --> UC6
+Visitor --> UC7
+Visitor --> UC8
+Visitor --> UC9
+
+@enduml

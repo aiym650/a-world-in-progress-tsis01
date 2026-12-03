@@ -1,0 +1,48 @@
+@startuml
+title Component Diagram - A World in Progress
+
+skinparam componentStyle rectangle
+skinparam backgroundColor #F7F1E9
+skinparam component {
+    BackgroundColor #E8DCCB
+    BorderColor #96765E
+    FontColor #59483D
+}
+
+actor Visitor
+
+package "A World in Progress Website" {
+
+    component "User Interface" as UI
+    component "Navigation Component" as NAV
+    component "Language Switcher" as LANG
+    component "Content Components" as CONTENT
+    component "Contact Component" as CONTACT
+    component "Style and Responsive Component" as STYLE
+
+    component "Home Page" as HOME
+    component "About Me" as ABOUT
+    component "Education" as EDU
+    component "Projects" as PROJECTS
+    component "Achievements" as ACH
+    component "Interests" as INTERESTS
+    component "Future Goals" as GOALS
+
+    UI --> NAV
+    UI --> LANG
+    UI --> CONTENT
+    UI --> CONTACT
+    UI --> STYLE
+
+    CONTENT --> HOME
+    CONTENT --> ABOUT
+    CONTENT --> EDU
+    CONTENT --> PROJECTS
+    CONTENT --> ACH
+    CONTENT --> INTERESTS
+    CONTENT --> GOALS
+}
+
+Visitor --> UI
+
+@enduml
