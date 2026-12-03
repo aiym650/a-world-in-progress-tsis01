@@ -83,10 +83,11 @@ function MediaArtwork({ src, alt, fallbackIcon, className = '' }: MediaArtworkPr
   if (hasError) {
     return (
       <div
+        role="img"
         className={`flex items-center justify-center bg-deep-blue/80 text-starlight-gold/65 ${className}`}
         aria-label={alt}
       >
-        {fallbackIcon}
+        <span aria-hidden="true">{fallbackIcon}</span>
       </div>
     );
   }
@@ -107,25 +108,32 @@ export function MyLittleWorldSection({ onNavigate }: MyLittleWorldSectionProps) 
   const { t } = useLanguage();
   const content = t.beyondTheBasics;
   const [activeCategoryId, setActiveCategoryId] = useState<BeyondBasicsCategoryId | null>(null);
+  const dialogPanelRef = useRef<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const cardButtonRefs = useRef<Partial<Record<BeyondBasicsCategoryId, HTMLButtonElement | null>>>({});
   const lastOpenedIdRef = useRef<BeyondBasicsCategoryId | null>(null);
+  const lastTriggerElRef = useRef<HTMLElement | null>(null);
 
   const activeCategory = activeCategoryId ? content.categories[activeCategoryId] : null;
 
   const handleOpenCategory = (categoryId: BeyondBasicsCategoryId) => {
     lastOpenedIdRef.current = categoryId;
+    lastTriggerElRef.current =
+      cardButtonRefs.current[categoryId] ?? (document.activeElement as HTMLElement | null);
     setActiveCategoryId(categoryId);
   };
 
   const handleCloseModal = () => {
     const returnFocusId = lastOpenedIdRef.current;
+    const returnTriggerEl = lastTriggerElRef.current;
     setActiveCategoryId(null);
-    if (returnFocusId) {
-      requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      if (returnFocusId && cardButtonRefs.current[returnFocusId]) {
         cardButtonRefs.current[returnFocusId]?.focus();
-      });
-    }
+      } else {
+        returnTriggerEl?.focus();
+      }
+    });
   };
 
   useEffect(() => {
@@ -138,9 +146,43 @@ export function MyLittleWorldSection({ onNavigate }: MyLittleWorldSectionProps) 
       closeButtonRef.current?.focus();
     });
 
+    const FOCUSABLE_SELECTOR =
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        event.preventDefault();
         handleCloseModal();
+        return;
+      }
+
+      if (event.key === 'Tab') {
+        const dialogEl = dialogPanelRef.current;
+        if (!dialogEl) return;
+
+        const focusables = Array.from(
+          dialogEl.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
+        ).filter((el) => el.getClientRects().length > 0);
+
+        if (focusables.length === 0) {
+          event.preventDefault();
+          dialogEl.focus();
+          return;
+        }
+
+        const firstEl = focusables[0];
+        const lastEl = focusables[focusables.length - 1];
+        const activeEl = document.activeElement as HTMLElement | null;
+
+        if (event.shiftKey) {
+          if (!activeEl || !dialogEl.contains(activeEl) || activeEl === firstEl) {
+            event.preventDefault();
+            lastEl.focus();
+          }
+        } else if (!activeEl || !dialogEl.contains(activeEl) || activeEl === lastEl) {
+          event.preventDefault();
+          firstEl.focus();
+        }
       }
     };
 
@@ -235,10 +277,10 @@ export function MyLittleWorldSection({ onNavigate }: MyLittleWorldSectionProps) 
           <button
             type="button"
             onClick={() => onNavigate('achievements')}
-            className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-starlight-gold hover:bg-starlight-gold-hover text-midnight-navy border border-warm-cream/40 text-sm font-semibold shadow-[0_10px_28px_-8px_rgba(244,198,109,0.4)] hover:-translate-y-0.5 transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer min-h-[44px]"
+            className="inline-flex items-center justify-center gap-2.5 max-w-full px-4 sm:px-6 py-3 rounded-xl bg-starlight-gold hover:bg-starlight-gold-hover text-midnight-navy border border-warm-cream/40 text-sm font-semibold text-left leading-snug shadow-[0_10px_28px_-8px_rgba(244,198,109,0.4)] hover:-translate-y-0.5 transition-all duration-150 cursor-pointer min-h-[44px]"
           >
             <span>{content.nextChapterCta}</span>
-            <ArrowDownRight className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+            <ArrowDownRight className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />
           </button>
 
           <button
@@ -272,12 +314,14 @@ export function MyLittleWorldSection({ onNavigate }: MyLittleWorldSectionProps) 
             aria-labelledby="beyond-basics-modal-title"
           >
             <motion.div
+              ref={dialogPanelRef}
               key={activeCategory.id}
+              tabIndex={-1}
               initial={{ opacity: 0, scale: 0.97, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97, y: 6 }}
               transition={{ duration: 0.2, ease: 'easeOut' }}
-              className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl bg-midnight-navy border border-starlight-gold/55 p-6 sm:p-8 lg:p-10 shadow-[0_32px_80px_-20px_rgba(3,10,26,0.95)]"
+              className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl bg-midnight-navy border border-starlight-gold/55 p-6 sm:p-8 lg:p-10 shadow-[0_32px_80px_-20px_rgba(3,10,26,0.95)] focus:outline-none"
             >
               {/* Top-right Close icon button */}
               <button

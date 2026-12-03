@@ -15,13 +15,18 @@ export function Header({ activeSection, onNavigate }: HeaderProps) {
   const { t } = useLanguage();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement | null>(null);
+  const menuToggleRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        event.preventDefault();
         setMobileMenuOpen(false);
+        requestAnimationFrame(() => {
+          menuToggleRef.current?.focus();
+        });
       }
     };
 
@@ -121,6 +126,7 @@ export function Header({ activeSection, onNavigate }: HeaderProps) {
           <LanguageSwitcher compact />
 
           <button
+            ref={menuToggleRef}
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}

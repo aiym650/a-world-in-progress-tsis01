@@ -27,7 +27,7 @@ export function Layout({ activeSection, onNavigate, children }: LayoutProps) {
 
       <Header activeSection={activeSection} onNavigate={onNavigate} />
 
-      <main id="main-content" className="relative z-10 flex-1">
+      <main id="main-content" tabIndex={-1} className="relative z-10 flex-1 focus:outline-none">
         {children}
       </main>
 

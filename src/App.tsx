@@ -94,12 +94,18 @@ function PortfolioPage() {
       activeSectionRef.current = sectionId;
       setActiveSection(sectionId);
 
+      const prefersReducedMotion =
+        typeof window !== 'undefined' &&
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const scrollBehavior: ScrollBehavior = prefersReducedMotion ? 'auto' : 'smooth';
+
       if (sectionId === 'home') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: scrollBehavior });
       } else {
         const element = document.getElementById(sectionId);
         if (element) {
-          element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          element.scrollIntoView({ behavior: scrollBehavior, block: 'start' });
         }
       }
 

@@ -285,10 +285,10 @@ export function EducationSection({ onNavigate }: EducationSectionProps) {
           <button
             type="button"
             onClick={() => onNavigate('little-world')}
-            className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-starlight-gold hover:bg-starlight-gold-hover text-midnight-navy border border-warm-cream/40 text-sm font-semibold shadow-[0_10px_28px_-8px_rgba(244,198,109,0.4)] hover:-translate-y-0.5 transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer min-h-[44px]"
+            className="inline-flex items-center justify-center gap-2.5 max-w-full px-4 sm:px-6 py-3 rounded-xl bg-starlight-gold hover:bg-starlight-gold-hover text-midnight-navy border border-warm-cream/40 text-sm font-semibold text-left leading-snug shadow-[0_10px_28px_-8px_rgba(244,198,109,0.4)] hover:-translate-y-0.5 transition-all duration-150 cursor-pointer min-h-[44px]"
           >
             <span>{edu.nextChapterCta}</span>
-            <ArrowDownRight className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+            <ArrowDownRight className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />
           </button>
 
           <button

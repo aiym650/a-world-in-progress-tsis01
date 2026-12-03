@@ -197,6 +197,7 @@ export interface ContactSectionContent {
 export interface TranslationDictionary {
   meta: {
     siteTitle: string;
+    siteDescription: string;
     htmlLang: string;
     skipToContent: string;
     languageSwitcherLabel: string;

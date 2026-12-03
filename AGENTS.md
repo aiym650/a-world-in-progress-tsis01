@@ -47,11 +47,10 @@ Verified from `package.json`, `node_modules/*/package.json`, and `index.html`:
 | Fonts | Google Fonts (*Cormorant Garamond*, *Manrope*) | Loaded via `<link>` in `index.html` | External CDN |
 | Music Previews | HTML5 `<audio>` + Apple iTunes Lookup API | `https://itunes.apple.com/lookup` | Runtime fetch |
 
-### Dev Tooling & Unused Starter Dependencies
+### Dev Tooling & Runtime Requirements
 
-- **Type Definitions & Build Helpers (`devDependencies`):** `@types/node` (`^22.14.0` / `22.20.7`), `@types/react` (`^19.3.0` / `19.3.3`), `@types/react-dom` (`^19.3.0` / `19.3.0`), `@types/express` (`^4.17.21` / `4.17.25`), `autoprefixer` (`^10.4.21` / `10.7.1`), `esbuild` (`^0.25.0` / `0.25.12`), `tsx` (`^4.21.0` / `4.23.15`).
-- **Present in `package.json` `dependencies` but Unused by Active App:** `@google/genai` (`^2.4.0` / `2.32.0`), `express` (`^4.21.2` / `4.22.3`), `dotenv` (`^17.2.3` / `17.4.2`).
-- **Node.js Requirement:** Installed Vite `8.4.1` specifies `"engines": { "node": "^20.19.0 || >=22.12.0" }`. (`package.json` itself does not set an `"engines"` field; a `bun.lock` file also exists in the root.)
+- **Type Definitions & Tooling (`devDependencies`):** `@types/node` (`^22.14.0` / `22.20.7`), `@types/react` (`^19.3.0` / `19.3.3`), `@types/react-dom` (`^19.3.0` / `19.3.0`), `tailwindcss` (`^4.3.3` / `4.3.5`), `typescript` (`^7.0.2` / `7.0.2`).
+- **Node.js & Lockfile:** Installed Vite `8.4.1` specifies `"engines": { "node": "^20.19.0 || >=22.12.0" }`. (`package.json` itself does not set an `"engines"` field; `bun.lock` is present in the repository root and no `package-lock.json` exists.)
 
 ---
 
@@ -103,7 +102,7 @@ All commands below correspond directly to `"scripts"` in `package.json`:
   - `src/components/home/` — Landing hero and philosophy sections.
   - `src/components/layout/` — `Header`, `Footer`, `LanguageSwitcher`, `Layout`, `StarryBackground`.
   - `src/components/sections/` — Main portfolio chapters (`AboutSection`, `EducationSection`, `MyLittleWorldSection`, `MusicPlaylistPlayer`, `AchievementsSection`, `FutureGoalsSection`, `ContactSection`).
-  - `src/components/ui/` — Shared UI building blocks (`SectionHeading`, `CelestialMotif`, plus legacy `EditorialImage` and `PolaroidCard`).
+  - `src/components/ui/` — Shared UI building blocks (`SectionHeading`, `CelestialMotif`).
   - `src/data/` — Static configuration (`sections.ts` for ordered section IDs, `contactConfig.ts` for verified links).
   - `src/i18n/` — `LanguageContext.tsx` and `translations.ts`.
   - `src/types/` — Shared domain and translation types (`portfolio.ts`).
@@ -117,7 +116,7 @@ All commands below correspond directly to `"scripts"` in `package.json`:
   - Use Tailwind utility classes rather than external component CSS files. Keep `overflow-x: clip` (not `overflow-x: hidden`) on `body` so `position: sticky` on `<header>` continues working on mobile browsers.
 - **Translation Management (`kk`, `ru`, `en`):**
   - All localized strings are strongly typed via `TranslationDictionary` (`src/types/portfolio.ts`) and stored in `src/i18n/translations.ts` for `en`, `kk`, and `ru`.
-  - Components consume translations through `useLanguage()`, which updates `document.documentElement.lang`, `document.title`, and `localStorage` (`awip-portfolio-language`).
+  - Components consume translations through `useLanguage()`, which updates `document.documentElement.lang`, `document.title`, `meta[name="description"]`, `meta[property="og:title"]`, `meta[property="og:description"]`, and `localStorage` (`awip-portfolio-language`).
   - Keep official names untranslated across all three languages (`Altyn Belgi`, `Naimanbai School`, `Қызғалдақ`, `Zhyly Zhurek`, `Almaty Marathon 2025`, `Almaty Open 2025`, `KBTU`, movie/anime titles, and music tracks/artists).
 - **Reusable Components:**
   - Use `SectionHeading` for chapter kickers, `<h2>` titles, and intro copy, and `CelestialMotif` for star dividers and minimal celestial SVG accents.
@@ -125,9 +124,9 @@ All commands below correspond directly to `"scripts"` in `package.json`:
   - Active photographs and media live in `public/assets/aistudio/` and `public/assets/media/` and are referenced from code via root-relative URLs (`/assets/aistudio/...`, `/assets/media/...`).
   - Preserve natural proportions (`w-full h-auto block` for original photos, `aspect-[2/3]` for posters, `aspect-square` for album covers, `aspect-[4/3]` for hobby photos) with `loading="lazy"` and error fallbacks where appropriate.
 - **Accessibility & Responsive Design:**
-  - Maintain skip-to-content link, semantic landmarks (`header`, `main`, `section`, `footer`), `aria-labelledby`, `aria-current="location"`, accessible icon button labels, and `>= 44px` touch targets.
-  - Modal overlays (`MyLittleWorldSection.tsx`) must preserve `role="dialog"`, `aria-modal="true"`, `Escape` key dismissal, body scroll lock while open, and focus return to the trigger card.
-  - Desktop nav (`hidden xl:flex`) and mobile/tablet overlay dropdown (`xl:hidden`, `absolute top-full`) must remain responsive down to narrow (`320px+`) screens without layout shift or clipping the hamburger button.
+  - Maintain skip-to-content link targeting `<main id="main-content" tabIndex={-1}>`, semantic landmarks (`header`, `main`, `section`, `footer`), `aria-labelledby`, `aria-current="location"`, accessible icon button labels, and `>= 44px` touch targets (including `LanguageSwitcher` below `xl`).
+  - Modal overlays (`MyLittleWorldSection.tsx`) must preserve `role="dialog"`, `aria-modal="true"`, `Tab`/`Shift+Tab` keyboard focus trapping, `Escape` key dismissal, body scroll lock while open, and focus return to the trigger card.
+  - Desktop nav (`hidden xl:flex`) and mobile/tablet overlay dropdown (`xl:hidden`, `absolute top-full`, restoring focus to the menu button on `Escape`) must remain responsive down to narrow (`320px+`) screens with wrapping `nextChapterCta` buttons and two-line clamped track metadata without layout shift or clipped controls.
 
 ---
 
@@ -135,7 +134,7 @@ All commands below correspond directly to `"scripts"` in `package.json`:
 
 1. **No Unnecessary Dependencies:** Do not install new npm packages when existing React, Tailwind CSS, `motion/react`, `lucide-react`, or browser APIs suffice.
 2. **Respect Component Boundaries:** Modify only the files required by the user's request; do not refactor unrelated sections or alter `metadata.json` app naming.
-3. **Preserve Existing Functionality:** Keep language switching, Scroll Spy active section detection, non-shifting mobile dropdown navigation, category modals, and single-track non-autoplay music preview playback working intact.
+3. **Preserve Existing Functionality:** Keep language switching, Scroll Spy active section detection, non-shifting mobile dropdown navigation, category modals, single-track non-autoplay music preview playback, and strict `https:` validation on `previewUrl`/`trackViewUrl` responses from iTunes Lookup working intact.
 4. **Keep Translations Synchronized:** Any UI copy or structural content change must update `src/types/portfolio.ts` and all three locales (`en`, `kk`, `ru`) in `src/i18n/translations.ts` with natural translations.
 5. **No Placeholder or Fabricated Personal Info:** Never reintroduce `[ Placeholder ... ]`, `"To be added"`, fake awards, invented dates, or synthetic personal photos/certificates.
 6. **Protect Private Data & Secrets:** Never expose private phone numbers, unlisted personal details, API keys, or secrets in client-side code or `.env.example`.
@@ -161,16 +160,16 @@ A change is ready to accept only when all of the following hold:
 
 ### Verified Limitations (Confirmed in Repository)
 
-- **External Audio Preview Dependency:** `MusicPlaylistPlayer.tsx` fetches track preview URLs from Apple's public iTunes Lookup API (`https://itunes.apple.com/lookup`) and streams audio from `audio-ssl.itunes.apple.com`. Playback is limited to official 30-second AAC previews, depends on Apple service availability and regional licensing, and falls back to external Apple Music links on error.
+- **External Audio Preview Dependency:** `MusicPlaylistPlayer.tsx` fetches track preview URLs from Apple's public iTunes Lookup API (`https://itunes.apple.com/lookup`) and streams audio from `audio-ssl.itunes.apple.com`. Playback is limited to official 30-second AAC previews, depends on Apple service availability and regional licensing, rejects non-HTTPS `previewUrl`/`trackViewUrl` values, and falls back to verified HTTPS Apple Music links or an unavailable/error state.
 - **External Font Dependency:** `index.html` loads *Cormorant Garamond* and *Manrope* from `fonts.googleapis.com`; offline or restricted environments fall back to system serif/sans-serif stacks in `src/index.css`.
 - **Static Client-Only SPA:** There is no backend server, database, CMS, or in-page contact submission form; `ContactSection` links out via `mailto:`, GitHub, and Telegram, and language choice persists only in browser `localStorage`.
 - **Code-Driven Content:** Portfolio text and translations are compiled directly from `src/i18n/translations.ts` and `src/data/contactConfig.ts`, requiring source edits and a rebuild to update content.
 - **No ESLint or Automated Test Suite:** `package.json` defines `npm run lint` as `tsc --noEmit` and provides no unit, integration, or E2E test runner.
-- **Unused Template & Legacy Files:** `package.json` and `.env.example` contain unused starter dependencies/variables (`express`, `@google/genai`, `dotenv`, `tsx`, `GEMINI_API_KEY`, `APP_URL`), and `src/components/ui/EditorialImage.tsx`, `src/components/ui/PolaroidCard.tsx`, and `src/assets/images/` remain unreferenced by active views.
-- **Missing Repository Artifacts:** No `LICENSE` file or editable UML diagram source files (`.puml`, `.mmd`, `.drawio`, `.excalidraw`) are currently present in the repository.
+- **Remaining Starter Carryover & Lockfile:** `.env.example` retains unused template variables (`GEMINI_API_KEY`, `APP_URL`), and `src/assets/images/` contains unreferenced image files. Dependencies are tracked in `bun.lock` without a `package-lock.json` (`npm audit` returns `ENOLOCK`, while `bun audit` inspects the lockfile).
+- **Missing Repository Artifacts:** No `.git` directory, `LICENSE` file, or editable UML diagram source files (`.puml`, `.mmd`, `.drawio`, `.excalidraw`) are currently present in the workspace.
 
 ### Items Requiring Further Investigation / Verification
 
 - **Media Licensing & Attribution:** Exact source citations and redistribution rights for third-party movie/anime promotional posters (`public/assets/media/`), Google Fonts license documentation, institutional/hobby photos, and owner-uploaded images have not yet been formally documented in a `LICENSE` or attribution manifest.
-- **Dependency & Asset Cleanup Scope:** Whether unused starter dependencies in `package.json` (`express`, `@google/genai`, `dotenv`, `tsx`) and unreferenced files in `src/assets/images/` should be removed prior to final grading/deployment requires confirmation.
+- **Legacy Asset Cleanup Scope:** Whether unreferenced files in `src/assets/images/` and starter placeholders in `.env.example` should be removed prior to final grading/deployment requires confirmation.
 - **Cross-Device Browser Verification:** While `App.tsx` pairs `scrollend` with a debounce/timeout fallback for smooth programmatic scrolling, real-device verification across older mobile WebKit/Chromium versions should be performed manually when testing changes.

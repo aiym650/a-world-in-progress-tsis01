@@ -16,7 +16,7 @@ interface MusicTrackSource {
   itunesId: number;
   coverSrc: string;
   previewUrl: string | null;
-  officialUrl: string;
+  officialUrl: string | null;
   defaultDurationSeconds: number;
 }
 
@@ -70,6 +70,19 @@ interface ITunesLookupResult {
   trackId?: number;
   previewUrl?: string;
   trackViewUrl?: string;
+}
+
+function validateHttpsUrl(rawUrl: unknown): string | null {
+  if (typeof rawUrl !== 'string') return null;
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return null;
+
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === 'https:' ? parsed.href : null;
+  } catch {
+    return null;
+  }
 }
 
 function formatSeconds(totalSeconds: number): string {
@@ -130,17 +143,18 @@ export function MusicPlaylistPlayer({ tracks, copy }: MusicPlaylistPlayerProps) 
             if (match) {
               next[key] = {
                 ...source,
-                previewUrl:
-                  typeof match.previewUrl === 'string' && match.previewUrl.length > 0
-                    ? match.previewUrl
-                    : null,
+                previewUrl: validateHttpsUrl(match.previewUrl),
                 officialUrl:
-                  typeof match.trackViewUrl === 'string' && match.trackViewUrl.length > 0
-                    ? match.trackViewUrl
-                    : source.officialUrl,
+                  match.trackViewUrl !== undefined
+                    ? validateHttpsUrl(match.trackViewUrl)
+                    : validateHttpsUrl(source.officialUrl),
               };
             } else {
-              next[key] = source;
+              next[key] = {
+                ...source,
+                previewUrl: validateHttpsUrl(source.previewUrl),
+                officialUrl: validateHttpsUrl(source.officialUrl),
+              };
             }
           }
           return next;
@@ -169,10 +183,30 @@ export function MusicPlaylistPlayer({ tracks, copy }: MusicPlaylistPlayerProps) 
     };
   }, []);
 
+  // Stop playback cleanly if the active track's preview URL becomes unavailable.
+  useEffect(() => {
+    if (!activeTrackNumber) return;
+    const activeSource = trackSources[activeTrackNumber];
+    if (!validateHttpsUrl(activeSource?.previewUrl)) {
+      const audio = audioRef.current;
+      if (audio) {
+        isSwitchingRef.current = true;
+        audio.pause();
+        audio.removeAttribute('src');
+        audio.load();
+        isSwitchingRef.current = false;
+      }
+      setActiveTrackNumber(null);
+      setPlaybackStatus('idle');
+      setCurrentTime(0);
+    }
+  }, [activeTrackNumber, trackSources]);
+
   const handleToggleTrack = (trackNumber: string) => {
     const audio = audioRef.current;
     const source = trackSources[trackNumber];
-    if (!audio || !source?.previewUrl) return;
+    const safePreviewUrl = validateHttpsUrl(source?.previewUrl);
+    if (!audio || !safePreviewUrl) return;
 
     const isSameTrack = activeTrackNumber === trackNumber;
 
@@ -208,7 +242,7 @@ export function MusicPlaylistPlayer({ tracks, copy }: MusicPlaylistPlayerProps) 
     setActiveTrackNumber(trackNumber);
     setPlaybackStatus('loading');
 
-    audio.src = source.previewUrl;
+    audio.src = safePreviewUrl;
     isSwitchingRef.current = false;
 
     const playPromise = audio.play();
@@ -284,12 +318,14 @@ export function MusicPlaylistPlayer({ tracks, copy }: MusicPlaylistPlayerProps) 
 
       {tracks.map((track) => {
         const source = trackSources[track.number];
+        const safePreviewUrl = validateHttpsUrl(source?.previewUrl);
+        const safeOfficialUrl = validateHttpsUrl(source?.officialUrl);
         const isActive = activeTrackNumber === track.number;
         const isPlaying = isActive && playbackStatus === 'playing';
         const isLoading = isActive && playbackStatus === 'loading';
         const isError =
           Boolean(errorTracks[track.number]) || (isActive && playbackStatus === 'error');
-        const hasPreviewUrl = Boolean(source?.previewUrl);
+        const hasPreviewUrl = Boolean(safePreviewUrl);
         const totalDuration =
           isActive && duration > 0 ? duration : source?.defaultDurationSeconds ?? 30;
         const elapsed = isActive ? Math.min(currentTime, totalDuration) : 0;
@@ -321,10 +357,11 @@ export function MusicPlaylistPlayer({ tracks, copy }: MusicPlaylistPlayerProps) 
                 >
                   {coverErrors[track.number] || !source?.coverSrc ? (
                     <div
+                      role="img"
                       className="w-full h-full flex items-center justify-center bg-deep-blue/80 text-starlight-gold/65"
                       aria-label={`${track.title} — ${track.artist}`}
                     >
-                      <Music className="w-6 h-6 stroke-[1.5]" />
+                      <Music className="w-6 h-6 stroke-[1.5]" aria-hidden="true" />
                     </div>
                   ) : (
                     <img
@@ -343,7 +380,7 @@ export function MusicPlaylistPlayer({ tracks, copy }: MusicPlaylistPlayerProps) 
                 <div className="min-w-0 flex-1 space-y-1">
                   <div className="flex items-center gap-2.5 flex-wrap">
                     <p
-                      className={`font-serif text-xl sm:text-[1.35rem] font-medium leading-snug transition-colors duration-200 truncate ${
+                      className={`font-serif text-xl sm:text-[1.35rem] font-medium leading-snug transition-colors duration-200 line-clamp-2 md:truncate ${
                         isPlaying
                           ? 'text-starlight-gold'
                           : 'text-warm-cream group-hover:text-starlight-gold'
@@ -354,7 +391,7 @@ export function MusicPlaylistPlayer({ tracks, copy }: MusicPlaylistPlayerProps) 
                   </div>
 
                   <div className="flex items-center gap-2.5 flex-wrap">
-                    <p className="text-xs sm:text-sm uppercase tracking-[0.08em] text-peach-clouds/90 font-medium truncate">
+                    <p className="text-xs sm:text-sm uppercase tracking-[0.08em] text-peach-clouds/90 font-medium line-clamp-2 md:truncate">
                       {track.artist}
                     </p>
                     {hasPreviewUrl && !isError && (
@@ -442,9 +479,9 @@ export function MusicPlaylistPlayer({ tracks, copy }: MusicPlaylistPlayerProps) 
                         />
                         <span>{copy.playbackErrorLabel}</span>
                       </span>
-                      {source?.officialUrl && (
+                      {safeOfficialUrl && (
                         <a
-                          href={source.officialUrl}
+                          href={safeOfficialUrl}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 text-starlight-gold hover:text-warm-cream underline underline-offset-4 transition-colors"
@@ -465,9 +502,9 @@ export function MusicPlaylistPlayer({ tracks, copy }: MusicPlaylistPlayerProps) 
                     />
                     <span>{copy.previewUnavailableLabel}</span>
                   </span>
-                  {source?.officialUrl && (
+                  {safeOfficialUrl && (
                     <a
-                      href={source.officialUrl}
+                      href={safeOfficialUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-starlight-gold/45 bg-deep-blue/80 hover:bg-starlight-gold text-xs font-medium text-warm-cream hover:text-midnight-navy transition-colors duration-150 min-h-[40px]"

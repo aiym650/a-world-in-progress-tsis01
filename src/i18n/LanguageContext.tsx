@@ -43,6 +43,21 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     const current = translations[language];
     document.documentElement.lang = current.meta.htmlLang;
     document.title = current.meta.siteTitle;
+
+    const metaDescription = document.querySelector('meta[name="description"]');
+    if (metaDescription) {
+      metaDescription.setAttribute('content', current.meta.siteDescription);
+    }
+
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) {
+      ogTitle.setAttribute('content', current.meta.siteTitle);
+    }
+
+    const ogDescription = document.querySelector('meta[property="og:description"]');
+    if (ogDescription) {
+      ogDescription.setAttribute('content', current.meta.siteDescription);
+    }
   }, [language]);
 
   const value = useMemo<LanguageContextValue>(

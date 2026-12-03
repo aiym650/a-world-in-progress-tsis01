@@ -32,7 +32,7 @@ The single-page layout (`src/App.tsx`) guides visitors through seven numbered ch
 4. **04. Beyond the Basics (`MyLittleWorldSection` & `MusicPlaylistPlayer`)**
    - Presents four minimal clickable category cards (**Movies & Series**, **Anime**, **Music**, and **Hobbies & Interests**) that open animated modal overlays:
      - **Movies & Series** and **Anime:** Vertical (`2:3`) poster layouts for each favorite title.
-     - **Music:** An interactive five-track preview player (*Reflections*, *Daddy Issues*, *Pied Piper*, *ABUSE*, and *Is There Someone Else?*) featuring square cover art, Play/Pause controls, a scrubbable progress bar with duration display, single-track playback enforcement, dynamic 30-second preview lookup via the public iTunes Lookup API, loading/error states, and direct Apple Music links when previews are unavailable.
+     - **Music:** An interactive five-track preview player (*Reflections*, *Daddy Issues*, *Pied Piper*, *ABUSE*, and *Is There Someone Else?*) featuring square cover art, Play/Pause controls, a scrubbable progress bar with duration display, single-track playback enforcement, dynamic 30-second preview lookup via the public iTunes Lookup API with strict `https:` validation for returned `previewUrl` and `trackViewUrl` links, loading/error states, and direct Apple Music links when previews are unavailable.
      - **Hobbies & Interests:** Photographic (`4:3`) cards with short descriptions.
 5. **05. Achievements (`AchievementsSection`)**
    - Highlights four structured blocks: **Academic Achievement** (*Altyn Belgi* at *Naimanbai School*), **Community & Engagement** (*Қызғалдақ* school club and *Zhyly Zhurek* university organization), **Volunteering Experience** (*Almaty Marathon 2025* and *Almaty Open 2025*), and **Sports & Teamwork** (school volleyball/running and university football at *KBTU*).
@@ -46,8 +46,9 @@ The single-page layout (`src/App.tsx`) guides visitors through seven numbered ch
 
 ### Navigation and Scroll Spy
 
-- **Sticky Header & Mobile Drawer (`Header`):** Displays single-line section links on wide screens (`xl` and above) and a compact, touch-friendly dropdown menu on tablet and mobile devices that closes automatically upon link selection, pressing `Escape`, or clicking outside.
+- **Sticky Header & Mobile Drawer (`Header`):** Displays single-line section links on wide screens (`xl` and above) and a compact, touch-friendly dropdown menu on tablet and mobile devices that closes automatically upon link selection, pressing `Escape` (restoring focus to the menu toggle button), or clicking outside.
 - **Scroll Spy (`App.tsx`):** Combines `IntersectionObserver`, `requestAnimationFrame`-throttled scroll listeners, sticky header height measurement, and boundary hysteresis to keep the active navigation indicator synchronized when scrolling up or down without flickering during programmatic smooth scrolls.
+- **Keyboard & Focus Accessibility (`Layout`, `MyLittleWorldSection`, `LanguageSwitcher`):** Includes a focusable main landmark (`<main id="main-content" tabIndex={-1}>`) for the skip-to-content link, a `Tab`/`Shift+Tab` focus trap with trigger focus restoration inside *Beyond the Basics* modals, and minimum `44px` touch targets on mobile navigation and language controls.
 
 ---
 
@@ -59,20 +60,20 @@ The application supports three languages managed via `LanguageProvider` (`src/i1
 - **Kazakh (`kk`)** — Қазақша
 - **Russian (`ru`)** — Русский
 
-Switching languages via `LanguageSwitcher` updates all section copy, navigation labels, modal controls, `<html lang>`, and `<title>`, while persisting the selected language in `localStorage` under the key `awip-portfolio-language`.
+Switching languages via `LanguageSwitcher` updates all section copy, navigation labels, modal controls, `<html lang>`, `<title>`, localized `<meta name="description">`, `og:title`, and `og:description`, while persisting the selected language in `localStorage` under the key `awip-portfolio-language`.
 
 ---
 
 ## Technologies and Tools Used
 
-- **UI Framework:** React 19 (`react`, `react-dom`)
-- **Language:** TypeScript (`typescript`)
-- **Build Tool & Dev Server:** Vite 8 (`vite` `8.4.1` installed; `@vitejs/plugin-react`)
-- **Styling:** Tailwind CSS v4 (`tailwindcss`, `@tailwindcss/vite`) with custom theme tokens and animations in `src/index.css`
+- **UI Framework:** React 19 (`react`, `react-dom` `^19.0.1` / `19.3.1` installed)
+- **Language:** TypeScript 7 (`typescript` `^7.0.2`)
+- **Build Tool & Dev Server:** Vite 8 (`vite` `^8.3.0` / `8.4.1` installed; `@vitejs/plugin-react` `^6.1.1`)
+- **Styling:** Tailwind CSS v4 (`tailwindcss`, `@tailwindcss/vite` `^4.3.3` / `4.3.5` installed) with custom theme tokens and animations in `src/index.css`
 - **Typography:** Google Fonts (*Cormorant Garamond* and *Manrope*, loaded in `index.html`)
-- **Animations:** Motion (`motion/react` via the `motion` package)
-- **Icons:** Lucide React (`lucide-react`)
-- **Audio Previews:** Browser HTML5 `<audio>` API and the public Apple iTunes Lookup API (`https://itunes.apple.com/lookup`) for official 30-second AAC audio previews
+- **Animations:** Motion (`motion/react` via `motion` `^12.23.24` / `12.43.0` installed)
+- **Icons:** Lucide React (`lucide-react` `^0.546.0`)
+- **Audio Previews:** Browser HTML5 `<audio>` API and the public Apple iTunes Lookup API (`https://itunes.apple.com/lookup`) for official 30-second AAC audio previews, validated for `https:` URLs before playback or linking
 
 ---
 
@@ -81,6 +82,8 @@ Switching languages via `LanguageSwitcher` updates all section copy, navigation 
 ```text
 .
 ├── .env.example
+├── AGENTS.md
+├── bun.lock
 ├── index.html
 ├── metadata.json
 ├── package.json
@@ -117,8 +120,6 @@ Switching languages via `LanguageSwitcher` updates all section copy, navigation 
     │   │   └── MyLittleWorldSection.tsx# "Beyond the Basics" cards and category modals
     │   └── ui/
     │       ├── CelestialMotif.tsx     # Decorative SVG dividers and motifs
-    │       ├── EditorialImage.tsx     # Framed editorial image component
-    │       ├── PolaroidCard.tsx       # Polaroid-style card helper
     │       └── SectionHeading.tsx     # Reusable kicker, title, and description header
     ├── data/
     │   ├── contactConfig.ts           # Verified email, GitHub, and Telegram links
@@ -134,7 +135,7 @@ Switching languages via `LanguageSwitcher` updates all section copy, navigation 
 
 ## Project Instructions and Architecture Documentation
 
-- **Agent / Project Instruction File:** No `AGENTS.md` (or equivalent project instruction file) is currently present in the repository root. If repository-level engineering or AI-agent guidelines are added later, place them at `AGENTS.md` in the root directory.
+- **Agent / Project Instruction File:** [`AGENTS.md`](./AGENTS.md) is present in the repository root and documents project scope, technology stack, verified development commands, coding conventions, acceptance criteria, and known limitations.
 - **Editable UML Diagram Sources:** No editable UML diagram source files (such as `.puml`, `.mmd`, `.drawio`, or `.excalidraw`) currently exist in the repository.
 
 ---
@@ -144,7 +145,7 @@ Switching languages via `LanguageSwitcher` updates all section copy, navigation 
 ### Prerequisites
 
 - **Node.js:** `^20.19.0` or `>=22.12.0` (required by the installed Vite `8.4.1` package; `package.json` itself does not declare an `engines` field, and the environment runs Node `v22.23.5`)
-- **npm** (bundled with Node.js)
+- **npm** (bundled with Node.js) or **Bun** (`bun.lock` is present in the repository root; `package-lock.json` is not present)
 
 ### Installation and Verified Scripts
 
@@ -200,11 +201,12 @@ All commands below match the `"scripts"` entries defined in `package.json`:
 
 ## Project Limitations
 
-- **External Audio Preview Dependency:** `MusicPlaylistPlayer.tsx` relies on the public Apple iTunes Lookup API (`https://itunes.apple.com/lookup`) and Apple audio CDN (`audio-ssl.itunes.apple.com`). Previews are capped at official 30-second AAC clips, depend on third-party uptime and regional availability, and fall back to external Apple Music links if playback fails or a preview is unavailable.
-- **External Font Loading:** Typography depends on Google Fonts (`Cormorant Garamond` and `Manrope`) in `index.html`; offline environments or blocked requests fall back to local system serif and sans-serif fonts.
+- **External Audio Preview Dependency:** `MusicPlaylistPlayer.tsx` relies on the public Apple iTunes Lookup API (`https://itunes.apple.com/lookup`) and Apple audio CDN (`audio-ssl.itunes.apple.com`). Previews are capped at official 30-second AAC clips, depend on third-party uptime and regional availability, reject non-HTTPS `previewUrl`/`trackViewUrl` values, and fall back to verified HTTPS Apple Music links when available or display an unavailable/error state otherwise.
+- **External Font Loading:** Typography depends on Google Fonts (`Cormorant Garamond` and *Manrope*) in `index.html`; offline environments or blocked requests fall back to local system serif and sans-serif fonts.
 - **Static Client-Side Architecture:** The active application runs purely as a client-side SPA with no backend server, database, CMS, or interactive contact form. Contact actions open external clients/platforms (`mailto:`, GitHub, Telegram), and language selection is stored only in browser `localStorage`.
 - **Code-Driven Content Updates:** All portfolio copy and translations live in TypeScript modules (`src/i18n/translations.ts`, `src/data/contactConfig.ts`), requiring a code edit and rebuild to publish updates.
-- **Starter Template Carryover:** `package.json` and `.env.example` include unused template dependencies/variables (`express`, `@google/genai`, `dotenv`, `tsx`, `GEMINI_API_KEY`, `APP_URL`), and `src/components/ui/EditorialImage.tsx`, `src/components/ui/PolaroidCard.tsx`, and `src/assets/images/` contain unused helper components and image files retained from earlier layout iterations.
+- **No ESLint or Automated Test Suite:** `npm run lint` executes `tsc --noEmit` for TypeScript type checking only; no ESLint ruleset or automated unit, integration, or E2E test runner is configured in `package.json`.
+- **Template & Lockfile Carryover:** `.env.example` retains unused starter environment placeholders (`GEMINI_API_KEY`, `APP_URL`), and `src/assets/images/` contains unreferenced image files copied to `dist/src/assets` during `vite build`. Additionally, dependencies are locked via `bun.lock` rather than `package-lock.json` (so `npm audit` exits with `ENOLOCK`, while `bun audit` inspects the dependency tree).
 
 ---
 
@@ -221,7 +223,7 @@ All commands below match the `"scripts"` entries defined in `package.json`:
 - **Fonts (`index.html`):**
   - **Cormorant Garamond** and **Manrope** served via Google Fonts. *(Exact font license terms—typically SIL Open Font License—and designer attribution should be verified against Google Fonts if required.)*
 - **Custom UI Components:**
-  - `StarryBackground.tsx`, `CelestialMotif.tsx`, `SectionHeading.tsx`, `EditorialImage.tsx`, and `PolaroidCard.tsx` are custom-written React/SVG components authored within this project.
+  - `StarryBackground.tsx`, `CelestialMotif.tsx`, and `SectionHeading.tsx` are custom-written React/SVG components authored within this project.
 - **Media Assets (`public/assets/` & `src/assets/images/`):**
   - **Personal & Institutional Photographs (`public/assets/aistudio/`):** Owner portrait, Altyn Belgi photograph, Naimanbai School photo, and KBTU campus photo. *(Owner-provided/institutional image rights and photo credits need verification prior to public redistribution.)*
   - **Movie & Anime Posters (`public/assets/media/movie_*.jpg`, `anime_*.jpg`):** Promotional poster artwork for *Harry Potter*, *Stranger Things*, *The Avengers*, *The Green Mile*, *Attack on Titan*, *Naruto*, *Demon Slayer*, and *A Silent Voice*. *(Copyrighted promotional materials belonging to their respective studios and rights holders; exact source citations need verification.)*

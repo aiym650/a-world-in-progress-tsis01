@@ -14,6 +14,8 @@ export const translations: Record<Language, TranslationDictionary> = {
   en: {
     meta: {
       siteTitle: 'A World in Progress',
+      siteDescription:
+        'Personal and academic portfolio of Aiym, an Information Systems student at KBTU in Almaty, showcasing her education, interests, achievements, and future goals in Kazakh, Russian, and English.',
       htmlLang: 'en',
       skipToContent: 'Skip to main content',
       languageSwitcherLabel: 'Select language',
@@ -61,7 +63,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       body: 'This website is a reflection of my journey — the things I learn, the experiences I collect, the places that inspire me, and the person I am becoming.',
     },
     aboutSection: {
-      kicker: '02. ABOUT ME',
+      kicker: '02. · About Me',
       heading: 'Beyond the Surface',
       subtitle: 'A little about my background, interests and perspective.',
       paragraphs: [
@@ -429,6 +431,8 @@ export const translations: Record<Language, TranslationDictionary> = {
   kk: {
     meta: {
       siteTitle: 'A World in Progress',
+      siteDescription:
+        'Алматыдағы ҚБТУ-дың «Ақпараттық жүйелер» мамандығы студенті Айымның білімін, қызығушылықтарын, жетістіктері мен болашақ мақсаттарын қазақ, орыс және ағылшын тілдерінде таныстыратын жеке және академиялық портфолиосы.',
       htmlLang: 'kk',
       skipToContent: 'Негізгі мазмұнға өту',
       languageSwitcherLabel: 'Тілді таңдау',
@@ -476,7 +480,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       body: 'Бұл сайт — менің жолымның көрінісі: үйренетін білімім, жинайтын тәжірибем, маған шабыт беретін мекендер және өзім қалыптасып келе жатқан тұлғам.',
     },
     aboutSection: {
-      kicker: '02. МЕН ТУРАЛЫ',
+      kicker: '02. · Мен туралы',
       heading: 'Сыртқы бейнеден тереңірек',
       subtitle: 'Оқуым, қызығушылықтарым және өмірге көзқарасым жайлы қысқаша.',
       paragraphs: [
@@ -844,6 +848,8 @@ export const translations: Record<Language, TranslationDictionary> = {
   ru: {
     meta: {
       siteTitle: 'A World in Progress',
+      siteDescription:
+        'Личное и академическое портфолио Айым, студентки специальности «Информационные системы» КБТУ в Алматы, с разделами об образовании, интересах, достижениях и целях на казахском, русском и английском языках.',
       htmlLang: 'ru',
       skipToContent: 'Перейти к основному содержанию',
       languageSwitcherLabel: 'Выбрать язык',
@@ -891,7 +897,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       body: 'Этот сайт — отражение моего пути: того, чему я учусь, опыта, который собираю, мест, которые меня вдохновляют, и того, каким человеком я становлюсь.',
     },
     aboutSection: {
-      kicker: '02. ОБО МНЕ',
+      kicker: '02. · Обо мне',
       heading: 'Глубже первого взгляда',
       subtitle: 'Немного о моём образовании, увлечениях и взгляде на мир.',
       paragraphs: [

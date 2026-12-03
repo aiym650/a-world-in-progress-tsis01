@@ -25,8 +25,8 @@ export function LanguageSwitcher({ compact = false }: LanguageSwitcherProps) {
             aria-label={option.nativeName}
             className={`whitespace-nowrap shrink-0 rounded-lg font-medium transition-all duration-150 cursor-pointer ${
               compact
-                ? 'px-2 sm:px-2.5 py-1.5 text-[11px] sm:text-xs min-h-[34px] sm:min-h-[36px]'
-                : 'px-3 py-1.5 text-xs min-h-[36px]'
+                ? 'px-2 sm:px-2.5 py-1.5 text-[11px] sm:text-xs min-h-[44px] xl:min-h-[36px]'
+                : 'px-3 py-1.5 text-xs min-h-[44px] xl:min-h-[36px]'
             } ${
               isActive
                 ? 'bg-starlight-gold text-midnight-navy font-semibold shadow-xs'
