@@ -94,6 +94,19 @@ export const translations: Record<Language, TranslationDictionary> = {
       backToIndexCta: 'All Chapters',
     },
     educationSection: {
+      courses: {
+        heading: 'Selected completed courses',
+        items: [
+          { title: 'Programming Principles I and II', description: 'Programming fundamentals studied across two consecutive courses.' },
+          { title: 'Object-Oriented Programming and Design', description: 'Classes, objects and the design of structured programs.' },
+          { title: 'Algorithms and Data Structures', description: 'Ways to organise data and solve problems efficiently.' },
+          { title: 'Databases', description: 'Data modelling, relational databases and queries.' },
+          { title: 'Web Development', description: 'Principles of building websites and web applications.' },
+          { title: 'IT Infrastructure and Computer Networks', description: 'How IT systems and computer networks are organised.' },
+          { title: 'Computer Systems Architecture', description: 'The structure and operation of computer systems.' },
+          { title: 'Discrete Structures', description: 'Logic, sets and graphs as foundations of computing.' },
+        ],
+      },
       kicker: '03. · Education',
       heading: 'A growing journey of study and curiosity',
       description:
@@ -233,6 +246,29 @@ export const translations: Record<Language, TranslationDictionary> = {
       backToIndexCta: 'All Chapters',
     },
     achievementsSection: {
+      teamProjectLabel: 'Team Project',
+      teamProjects: [
+        {
+          title: 'JetFood',
+          description: 'Basics of Information Systems course. A food delivery platform with customer, manager, courier and administrator roles.',
+          role: 'My part: database CHECK and UNIQUE constraints, integration of the frontend, backend and database, simulated card payment and refunds.',
+          tech: 'Django REST Framework · Angular · TypeScript · SQLite',
+          link: { href: 'https://github.com/aiym650/JetFood', label: 'View JetFood on GitHub' },
+        },
+        {
+          title: 'AGD (OniManga)',
+          description: 'Web Development course. A web application for a manga store where users browse the catalogue, genres and title details.',
+          role: 'My part: setting up the backend.',
+          tech: 'Django · Angular · TypeScript',
+        },
+      ],
+      project: {
+        categoryLabel: 'Project',
+        title: 'A World in Progress',
+        description: 'This personal portfolio in three languages. I planned it, directed its design and content, and built it with the help of AI tools, then tested and published it.',
+        tech: 'React · TypeScript · Vite · Tailwind CSS',
+        linkLabel: 'View source on GitHub',
+      },
       kicker: '05. · Achievements',
       heading: 'Achievements',
       description:
@@ -377,6 +413,8 @@ export const translations: Record<Language, TranslationDictionary> = {
       backToIndexCta: 'All Chapters',
     },
     footer: {
+      privacyHeading: 'Privacy',
+      privacyText: 'This site has no accounts or forms, and I added no analytics or advertising. Your language choice is saved only in your browser. Fonts load from Google Fonts and music previews from Apple, so those services, like the hosting provider, may receive technical data such as your IP address.',
       brandNote:
         'A personal and professional portfolio framework built to evolve gracefully over time.',
       sectionsHeading: 'Sections',
@@ -511,6 +549,19 @@ export const translations: Record<Language, TranslationDictionary> = {
       backToIndexCta: 'Барлық бөлімдер',
     },
     educationSection: {
+      courses: {
+        heading: 'Таңдаулы өтілген пәндер',
+        items: [
+          { title: 'Бағдарламалау принциптері I және II', description: 'Қатарынан өтілген екі курстағы бағдарламалау негіздері.' },
+          { title: 'Объектіге бағытталған бағдарламалау және жобалау', description: 'Кластар, объектілер және құрылымды бағдарламаларды жобалау.' },
+          { title: 'Алгоритмдер және деректер құрылымдары', description: 'Деректерді ұйымдастыру және есептерді тиімді шешу тәсілдері.' },
+          { title: 'Дерекқорлар', description: 'Деректерді модельдеу, реляциялық дерекқорлар және сұраныстар.' },
+          { title: 'Веб-әзірлеу', description: 'Сайттар мен веб-қосымшаларды құру принциптері.' },
+          { title: 'АТ инфрақұрылымы және компьютерлік желілер', description: 'АТ жүйелері мен компьютерлік желілердің ұйымдастырылуы.' },
+          { title: 'Компьютерлік жүйелер архитектурасы', description: 'Компьютерлік жүйелердің құрылымы мен жұмысы.' },
+          { title: 'Дискретті құрылымдар', description: 'Информатиканың негізі ретіндегі логика, жиындар және графтар.' },
+        ],
+      },
       kicker: '03. · Білім',
       heading: 'Оқу мен ізденіске толы даму жолы',
       description:
@@ -650,6 +701,29 @@ export const translations: Record<Language, TranslationDictionary> = {
       backToIndexCta: 'Барлық бөлімдер',
     },
     achievementsSection: {
+      teamProjectLabel: 'Командалық жоба',
+      teamProjects: [
+        {
+          title: 'JetFood',
+          description: '«Ақпараттық жүйелер негіздері» пәні. Клиент, менеджер, курьер және әкімші рөлдері бар тамақ жеткізу платформасы.',
+          role: 'Менің үлесім: дерекқордағы CHECK және UNIQUE шектеулері, фронтенд, бэкенд және дерекқорды біріктіру, картамен төлем мен қаражатты қайтару симуляциясы.',
+          tech: 'Django REST Framework · Angular · TypeScript · SQLite',
+          link: { href: 'https://github.com/aiym650/JetFood', label: 'GitHub-тағы JetFood жобасы' },
+        },
+        {
+          title: 'AGD (OniManga)',
+          description: '«Веб-әзірлеу» пәні. Пайдаланушылар каталогты, жанрларды және туындылар туралы мәліметтерді қарай алатын манга дүкенінің веб-қосымшасы.',
+          role: 'Менің үлесім: бэкендті баптау.',
+          tech: 'Django · Angular · TypeScript',
+        },
+      ],
+      project: {
+        categoryLabel: 'Жоба',
+        title: 'A World in Progress',
+        description: 'Үш тілдегі жеке портфолио. Мен оны жоспарлап, дизайны мен мазмұнын айқындадым, жасанды интеллект құралдарының көмегімен құрастырып, тестілеп, жарияладым.',
+        tech: 'React · TypeScript · Vite · Tailwind CSS',
+        linkLabel: 'GitHub-тағы бастапқы код',
+      },
       kicker: '05. · Жетістіктер',
       heading: 'Жетістіктер',
       description:
@@ -794,6 +868,8 @@ export const translations: Record<Language, TranslationDictionary> = {
       backToIndexCta: 'Барлық бөлімдер',
     },
     footer: {
+      privacyHeading: 'Құпиялылық',
+      privacyText: 'Бұл сайтта тіркелгілер мен формалар жоқ, мен аналитика да, жарнама да қоспадым. Таңдалған тіл тек сіздің браузеріңізде сақталады. Қаріптер Google Fonts қызметінен, ал музыка үзінділері Apple қызметінен жүктеледі, сондықтан бұл қызметтер мен хостинг провайдері IP-мекенжай сияқты техникалық деректерді алуы мүмкін.',
       brandNote:
         'Уақыт өте келе бірге дамып, толығып отыратын жеке және кәсіби портфолио негізі.',
       sectionsHeading: 'Бөлімдер',
@@ -928,6 +1004,19 @@ export const translations: Record<Language, TranslationDictionary> = {
       backToIndexCta: 'Все разделы',
     },
     educationSection: {
+      courses: {
+        heading: 'Избранные пройденные предметы',
+        items: [
+          { title: 'Принципы программирования I и II', description: 'Основы программирования в двух последовательных курсах.' },
+          { title: 'Объектно-ориентированное программирование и дизайн', description: 'Классы, объекты и проектирование структурированных программ.' },
+          { title: 'Алгоритмы и структуры данных', description: 'Способы организации данных и эффективного решения задач.' },
+          { title: 'Базы данных', description: 'Моделирование данных, реляционные базы и запросы.' },
+          { title: 'Веб-разработка', description: 'Принципы создания сайтов и веб-приложений.' },
+          { title: 'ИТ-инфраструктура и компьютерные сети', description: 'Устройство ИТ-систем и компьютерных сетей.' },
+          { title: 'Архитектура компьютерных систем', description: 'Строение и работа компьютерных систем.' },
+          { title: 'Дискретные структуры', description: 'Логика, множества и графы как основы информатики.' },
+        ],
+      },
       kicker: '03. · Образование',
       heading: 'Путь учёбы и живого интереса к знаниям',
       description:
@@ -1067,6 +1156,29 @@ export const translations: Record<Language, TranslationDictionary> = {
       backToIndexCta: 'Все разделы',
     },
     achievementsSection: {
+      teamProjectLabel: 'Командный проект',
+      teamProjects: [
+        {
+          title: 'JetFood',
+          description: 'Курс «Основы информационных систем». Платформа доставки еды с ролями клиента, менеджера, курьера и администратора.',
+          role: 'Моя часть: ограничения CHECK и UNIQUE в базе данных, интеграция фронтенда, бэкенда и базы данных, симуляция оплаты картой и возвратов.',
+          tech: 'Django REST Framework · Angular · TypeScript · SQLite',
+          link: { href: 'https://github.com/aiym650/JetFood', label: 'JetFood на GitHub' },
+        },
+        {
+          title: 'AGD (OniManga)',
+          description: 'Курс «Веб-разработка». Веб-приложение манга-магазина, где можно смотреть каталог, жанры и информацию о тайтлах.',
+          role: 'Моя часть: настройка бэкенда.',
+          tech: 'Django · Angular · TypeScript',
+        },
+      ],
+      project: {
+        categoryLabel: 'Проект',
+        title: 'A World in Progress',
+        description: 'Личное портфолио на трёх языках. Я спланировала его, определила дизайн и содержание, создала с помощью ИИ-инструментов, протестировала и опубликовала.',
+        tech: 'React · TypeScript · Vite · Tailwind CSS',
+        linkLabel: 'Исходный код на GitHub',
+      },
       kicker: '05. · Достижения',
       heading: 'Достижения',
       description:
@@ -1211,6 +1323,8 @@ export const translations: Record<Language, TranslationDictionary> = {
       backToIndexCta: 'Все разделы',
     },
     footer: {
+      privacyHeading: 'Конфиденциальность',
+      privacyText: 'На сайте нет учётных записей и форм, я не добавляла аналитику и рекламу. Выбранный язык сохраняется только в вашем браузере. Шрифты загружаются из Google Fonts, а музыкальные фрагменты из сервиса Apple, поэтому эти сервисы, как и хостинг-провайдер, могут получать технические данные, например IP-адрес.',
       brandNote:
         'Личное и профессиональное портфолио, спроектированное так, чтобы органично развиваться со временем.',
       sectionsHeading: 'Разделы',

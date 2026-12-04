@@ -172,6 +172,57 @@ export function AchievementsSection({ onNavigate }: AchievementsSectionProps) {
           />
         </div>
 
+        <article
+          aria-labelledby="project-heading"
+          className="mt-8 rounded-2xl bg-deep-blue/80 border border-starlight-gold/40 p-6 sm:p-8 space-y-3"
+        >
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-starlight-gold">
+            {section.project.categoryLabel}
+          </p>
+          <h3 id="project-heading" className="font-serif text-2xl font-semibold text-warm-cream">
+            {section.project.title}
+          </h3>
+          <p className="text-[15px] leading-[1.7] text-moonlight-mist max-w-2xl">
+            {section.project.description}
+          </p>
+          <p className="text-sm text-peach-clouds">{section.project.tech}</p>
+          <a
+            href="https://github.com/aiym650/a-world-in-progress-tsis01"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center min-h-[44px] text-sm font-semibold text-starlight-gold underline underline-offset-4"
+          >
+            {section.project.linkLabel}
+          </a>
+        </article>
+
+        <ul id="team-projects" className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+          {section.teamProjects.map((project) => (
+            <li
+              key={project.title}
+              className="rounded-2xl bg-deep-blue/80 border border-starlight-gold/40 p-6 sm:p-8 space-y-3"
+            >
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-starlight-gold">
+                {section.teamProjectLabel}
+              </p>
+              <h3 className="font-serif text-2xl font-semibold text-warm-cream">{project.title}</h3>
+              <p className="text-[15px] leading-[1.7] text-moonlight-mist">{project.description}</p>
+              <p className="text-[15px] leading-[1.7] text-warm-cream">{project.role}</p>
+              <p className="text-sm text-peach-clouds">{project.tech}</p>
+              {project.link && (
+                <a
+                  href={project.link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center min-h-[44px] text-sm font-semibold text-starlight-gold underline underline-offset-4"
+                >
+                  {project.link.label}
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+
         {/* Clean localized navigation actions */}
         <div className="mt-10 pt-4 flex flex-wrap items-center justify-between gap-4">
           <button

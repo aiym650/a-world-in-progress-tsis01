@@ -85,6 +85,13 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
         </div>
 
+        <div className="mt-10 max-w-3xl space-y-2">
+          <h2 className="font-sans text-xs font-semibold tracking-[0.14em] uppercase text-starlight-gold">
+            {t.footer.privacyHeading}
+          </h2>
+          <p className="text-sm leading-[1.7] text-moonlight-mist">{t.footer.privacyText}</p>
+        </div>
+
         <div className="mt-12 pt-6 border-t border-starlight-gold/25 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-moonlight-mist">
           <p>{t.footer.copyright}</p>
           <p className="font-serif italic text-sm text-peach-clouds">ҚАЗ · РУС · ENG</p>

@@ -48,6 +48,10 @@ export interface EducationStage {
 }
 
 export interface EducationSectionContent {
+  courses: {
+    heading: string;
+    items: { title: string; description: string }[];
+  };
   kicker: string;
   heading: string;
   description: string;
@@ -123,6 +127,21 @@ export interface AchievementSubEntry {
 }
 
 export interface AchievementsSectionContent {
+  teamProjects: {
+    title: string;
+    description: string;
+    role: string;
+    tech: string;
+    link?: { href: string; label: string };
+  }[];
+  teamProjectLabel: string;
+  project: {
+    categoryLabel: string;
+    title: string;
+    description: string;
+    tech: string;
+    linkLabel: string;
+  };
   kicker: string;
   heading: string;
   description: string;
@@ -233,6 +252,8 @@ export interface TranslationDictionary {
   futureGoalsSection: FutureGoalsSectionContent;
   contactSection: ContactSectionContent;
   footer: {
+    privacyHeading: string;
+    privacyText: string;
     brandNote: string;
     sectionsHeading: string;
     languagesHeading: string;

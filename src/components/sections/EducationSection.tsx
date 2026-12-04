@@ -280,6 +280,23 @@ export function EducationSection({ onNavigate }: EducationSectionProps) {
           </ol>
         </div>
 
+        <div className="mt-10 space-y-5">
+          <h3 className="font-serif text-2xl font-semibold text-warm-cream">
+            {edu.courses.heading}
+          </h3>
+          <ul id="course-list" className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {edu.courses.items.map((course) => (
+              <li
+                key={course.title}
+                className="rounded-xl bg-deep-blue/80 border border-starlight-gold/35 p-5 space-y-1.5"
+              >
+                <h4 className="text-base font-semibold text-starlight-gold">{course.title}</h4>
+                <p className="text-sm leading-[1.65] text-moonlight-mist">{course.description}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+
         {/* Clean localized navigation actions */}
         <div className="mt-10 pt-2 flex flex-wrap items-center justify-between gap-4">
           <button
