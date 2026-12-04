@@ -2,7 +2,7 @@
 
 A personal and academic portfolio website built for **Aiym**, a third-year Information Systems student at KBTU in Almaty, Kazakhstan. Designed with a midnight-navy starry sky backdrop, warm cream surfaces, and gold editorial typography, the application presents personal background, education, curated interests, achievements, future goals, and verified contact channels in a single-page responsive layout.
 
-**Live Website:** [https://a-world-in-progress.ai.studio](https://a-world-in-progress.ai.studio)
+**Live Website:** [https://aworldinprogress.ct.ws](https://aworldinprogress.ct.ws) (hosted on InfinityFree)
 
 ---
 
@@ -28,14 +28,14 @@ The single-page layout (`src/App.tsx`) guides visitors through seven numbered ch
 2. **02. About Me (`AboutSection`)**
    - Combines a personal introduction essay, a portrait photograph, and three defining pillars (*Information Systems*, *Curiosity & Creativity*, and *Balanced Growth*).
 3. **03. Education (`EducationSection`)**
-   - Displays a two-stage vertical academic timeline covering graduation from **Naimanbai School** (including the **Altyn Belgi** distinction photograph) and ongoing undergraduate studies in **Information Systems** at **KBTU**.
+   - Displays a two-stage academic timeline (**Naimanbai School**, including the **Altyn Belgi** photograph, and **Information Systems** at **KBTU**) and a list of selected completed courses.
 4. **04. Beyond the Basics (`MyLittleWorldSection` & `MusicPlaylistPlayer`)**
    - Presents four minimal clickable category cards (**Movies & Series**, **Anime**, **Music**, and **Hobbies & Interests**) that open animated modal overlays:
      - **Movies & Series** and **Anime:** Vertical (`2:3`) poster layouts for each favorite title.
      - **Music:** An interactive five-track preview player (*Reflections*, *Daddy Issues*, *Pied Piper*, *ABUSE*, and *Is There Someone Else?*) featuring square cover art, Play/Pause controls, a scrubbable progress bar with duration display, single-track playback enforcement, dynamic 30-second preview lookup via the public iTunes Lookup API with strict `https:` validation for returned `previewUrl` and `trackViewUrl` links, loading/error states, and direct Apple Music links when previews are unavailable.
      - **Hobbies & Interests:** Photographic (`4:3`) cards with short descriptions.
 5. **05. Achievements (`AchievementsSection`)**
-   - Highlights four structured blocks: **Academic Achievement** (*Altyn Belgi* at *Naimanbai School*), **Community & Engagement** (*Қызғалдақ* school club and *Zhyly Zhurek* university organization), **Volunteering Experience** (*Almaty Marathon 2025* and *Almaty Open 2025*), and **Sports & Teamwork** (school volleyball/running and university football at *KBTU*).
+   - Highlights academic, community, volunteering and sports achievements, followed by projects: this portfolio, **JetFood** (team project) and **AGD / OniManga** (team project).
 6. **06. Future Goals (`FutureGoalsSection`)**
    - Uses a two-column editorial journal spread pairing a personal note with four thematic goal cards (*Professional Growth*, *Continuous Learning*, *Personal Development*, and *Global Perspective*).
 7. **07. Contact (`ContactSection`)**
@@ -43,6 +43,8 @@ The single-page layout (`src/App.tsx`) guides visitors through seven numbered ch
      - **Email** (`mailto:` link)
      - **GitHub** (direct profile link)
      - **Telegram** (direct profile link)
+
+The footer contains a short privacy statement in all three languages.
 
 ### Navigation and Scroll Spy
 
@@ -81,9 +83,9 @@ Switching languages via `LanguageSwitcher` updates all section copy, navigation 
 
 ```text
 .
-├── .env.example
 ├── AGENTS.md
-├── bun.lock
+├── LICENSE
+├── docs/                              # Design, testing, AI workflow and media sources
 ├── index.html
 ├── metadata.json
 ├── package.json
@@ -98,8 +100,6 @@ Switching languages via `LanguageSwitcher` updates all section copy, navigation 
     ├── App.tsx                        # Main layout composition and Scroll Spy logic
     ├── index.css                      # Tailwind CSS import, theme palette, and star animations
     ├── main.tsx                       # React application entry point
-    ├── assets/
-    │   └── images/                    # Static image assets
     ├── components/
     │   ├── home/
     │   │   ├── HeroSection.tsx        # Opening hero section and identity strip
@@ -136,7 +136,7 @@ Switching languages via `LanguageSwitcher` updates all section copy, navigation 
 ## Project Instructions and Architecture Documentation
 
 - **Agent / Project Instruction File:** [`AGENTS.md`](./AGENTS.md) is present in the repository root and documents project scope, technology stack, verified development commands, coding conventions, acceptance criteria, and known limitations.
-- **Editable UML Diagram Sources:** No editable UML diagram source files (such as `.puml`, `.mmd`, `.drawio`, or `.excalidraw`) currently exist in the repository.
+- **Editable UML Diagram Sources:** PlantUML files are in [`docs/design/editable/`](./docs/design/editable/).
 
 ---
 
@@ -145,7 +145,7 @@ Switching languages via `LanguageSwitcher` updates all section copy, navigation 
 ### Prerequisites
 
 - **Node.js:** `^20.19.0` or `>=22.12.0` (required by the installed Vite `8.4.1` package; `package.json` itself does not declare an `engines` field, and the environment runs Node `v22.23.5`)
-- **npm** (bundled with Node.js) or **Bun** (`bun.lock` is present in the repository root; `package-lock.json` is not present)
+- **npm** (bundled with Node.js). No lockfile is committed, so installed versions may differ within the ranges in `package.json`.
 
 ### Installation and Verified Scripts
 
@@ -171,7 +171,7 @@ All commands below match the `"scripts"` entries defined in `package.json`:
    npm run build
    ```
 
-   Bundles the React application into `dist/` and copies `src/assets` via the Vite plugin configured in `vite.config.ts`.
+   Bundles the React application into `dist/`. Make sure `NODE_ENV` is not set to `development` when building for hosting.
 
 4. **Preview the production build locally** (`vite preview`):
 
@@ -206,26 +206,13 @@ All commands below match the `"scripts"` entries defined in `package.json`:
 - **Static Client-Side Architecture:** The active application runs purely as a client-side SPA with no backend server, database, CMS, or interactive contact form. Contact actions open external clients/platforms (`mailto:`, GitHub, Telegram), and language selection is stored only in browser `localStorage`.
 - **Code-Driven Content Updates:** All portfolio copy and translations live in TypeScript modules (`src/i18n/translations.ts`, `src/data/contactConfig.ts`), requiring a code edit and rebuild to publish updates.
 - **No ESLint or Automated Test Suite:** `npm run lint` executes `tsc --noEmit` for TypeScript type checking only; no ESLint ruleset or automated unit, integration, or E2E test runner is configured in `package.json`.
-- **Template & Lockfile Carryover:** `.env.example` retains unused starter environment placeholders (`GEMINI_API_KEY`, `APP_URL`), and `src/assets/images/` contains unreferenced image files copied to `dist/src/assets` during `vite build`. Additionally, dependencies are locked via `bun.lock` rather than `package-lock.json` (so `npm audit` exits with `ENOLOCK`, while `bun audit` inspects the dependency tree).
+- **No Lockfile:** Dependency versions are not pinned by a committed lockfile.
 
 ---
 
 ## Licenses and Attribution
 
-- **Project License:** No `LICENSE` file is currently present in the repository root, and `package.json` sets `"private": true` without a `"license"` field. *(Needs verification if a formal open-source license is required for submission.)*
-- **Software Dependencies & Icons (verified from `node_modules/*/package.json`):**
-  - **React & React DOM** (`react`, `react-dom` `19.3.1`) — MIT License
-  - **Vite** (`vite` `8.4.1`) — MIT License
-  - **Tailwind CSS & Vite Plugin** (`tailwindcss`, `@tailwindcss/vite` `4.3.5`) — MIT License
-  - **Motion** (`motion` `12.43.0`) — MIT License
-  - **Lucide React** (`lucide-react` `0.546.0`) — ISC License
-  - **TypeScript** (`typescript` `7.0.2`) — Apache-2.0 License
-- **Fonts (`index.html`):**
-  - **Cormorant Garamond** and **Manrope** served via Google Fonts. *(Exact font license terms—typically SIL Open Font License—and designer attribution should be verified against Google Fonts if required.)*
-- **Custom UI Components:**
-  - `StarryBackground.tsx`, `CelestialMotif.tsx`, and `SectionHeading.tsx` are custom-written React/SVG components authored within this project.
-- **Media Assets (`public/assets/` & `src/assets/images/`):**
-  - **Personal & Institutional Photographs (`public/assets/aistudio/`):** Owner portrait, Altyn Belgi photograph, Naimanbai School photo, and KBTU campus photo. *(Owner-provided/institutional image rights and photo credits need verification prior to public redistribution.)*
-  - **Movie & Anime Posters (`public/assets/media/movie_*.jpg`, `anime_*.jpg`):** Promotional poster artwork for *Harry Potter*, *Stranger Things*, *The Avengers*, *The Green Mile*, *Attack on Titan*, *Naruto*, *Demon Slayer*, and *A Silent Voice*. *(Copyrighted promotional materials belonging to their respective studios and rights holders; exact source citations need verification.)*
-  - **Music Cover Artwork & Audio Previews (`public/assets/media/music_*.jpg`, `MusicPlaylistPlayer.tsx`):** Official album/single artwork and 30-second previews retrieved via Apple's iTunes Search/Lookup API (`is1-ssl.mzstatic.com` / `audio-ssl.itunes.apple.com`) for *The Neighbourhood*, *BTS*, *Ninety One*, and *The Weeknd*, with direct attribution links to Apple Music.
-  - **Hobby Photographs (`public/assets/media/hobby_*.jpg`) & Unused Images (`src/assets/images/`):** Locally stored visual assets. *(Original generation/source attribution and licensing metadata are not recorded in the repository and need verification.)*
+- **Project code, text and personal photographs:** All rights reserved. See [`LICENSE`](./LICENSE).
+- **Third-party software:** React, Vite, Tailwind CSS and Motion (MIT), Lucide React (ISC), TypeScript (Apache-2.0) keep their own licenses.
+- **Fonts:** Cormorant Garamond and Manrope from Google Fonts (SIL Open Font License).
+- **Images and audio:** Sources, owners and permission status are listed in [`docs/MEDIA_SOURCES.md`](./docs/MEDIA_SOURCES.md).

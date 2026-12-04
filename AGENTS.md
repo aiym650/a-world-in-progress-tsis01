@@ -50,7 +50,7 @@ Verified from `package.json`, `node_modules/*/package.json`, and `index.html`:
 ### Dev Tooling & Runtime Requirements
 
 - **Type Definitions & Tooling (`devDependencies`):** `@types/node` (`^22.14.0` / `22.20.7`), `@types/react` (`^19.3.0` / `19.3.3`), `@types/react-dom` (`^19.3.0` / `19.3.0`), `tailwindcss` (`^4.3.3` / `4.3.5`), `typescript` (`^7.0.2` / `7.0.2`).
-- **Node.js & Lockfile:** Installed Vite `8.4.1` specifies `"engines": { "node": "^20.19.0 || >=22.12.0" }`. (`package.json` itself does not set an `"engines"` field; `bun.lock` is present in the repository root and no `package-lock.json` exists.)
+- **Node.js & Lockfile:** Installed Vite `8.4.1` specifies `"engines": { "node": "^20.19.0 || >=22.12.0" }`. (`package.json` itself does not set an `"engines"` field; no lockfile is committed.)
 
 ---
 
@@ -77,7 +77,7 @@ All commands below correspond directly to `"scripts"` in `package.json`:
   ```bash
   npm run build
   ```
-  Runs `vite build`, emitting the production bundle to `dist/` and running the custom `copy-unbundled-src-assets` plugin in `vite.config.ts` to copy `src/assets/` into `dist/src/assets`.
+  Runs `vite build`, emitting the production bundle to `dist/` and running the custom `copy-unbundled-src-assets` plugin in `vite.config.ts` to copy `src/assets/` into `dist/src/assets` when that folder exists.
 - **Preview production build:**
   ```bash
   npm run preview
@@ -137,7 +137,7 @@ All commands below correspond directly to `"scripts"` in `package.json`:
 3. **Preserve Existing Functionality:** Keep language switching, Scroll Spy active section detection, non-shifting mobile dropdown navigation, category modals, single-track non-autoplay music preview playback, and strict `https:` validation on `previewUrl`/`trackViewUrl` responses from iTunes Lookup working intact.
 4. **Keep Translations Synchronized:** Any UI copy or structural content change must update `src/types/portfolio.ts` and all three locales (`en`, `kk`, `ru`) in `src/i18n/translations.ts` with natural translations.
 5. **No Placeholder or Fabricated Personal Info:** Never reintroduce `[ Placeholder ... ]`, `"To be added"`, fake awards, invented dates, or synthetic personal photos/certificates.
-6. **Protect Private Data & Secrets:** Never expose private phone numbers, unlisted personal details, API keys, or secrets in client-side code or `.env.example`.
+6. **Protect Private Data & Secrets:** Never expose private phone numbers, unlisted personal details, API keys, or secrets in client-side code or committed files.
 7. **Always Verify Changes:** Run `npm run lint` (`tsc --noEmit`) and `npm run build` (`vite build`) after code changes before concluding work.
 
 ---
@@ -165,11 +165,11 @@ A change is ready to accept only when all of the following hold:
 - **Static Client-Only SPA:** There is no backend server, database, CMS, or in-page contact submission form; `ContactSection` links out via `mailto:`, GitHub, and Telegram, and language choice persists only in browser `localStorage`.
 - **Code-Driven Content:** Portfolio text and translations are compiled directly from `src/i18n/translations.ts` and `src/data/contactConfig.ts`, requiring source edits and a rebuild to update content.
 - **No ESLint or Automated Test Suite:** `package.json` defines `npm run lint` as `tsc --noEmit` and provides no unit, integration, or E2E test runner.
-- **Remaining Starter Carryover & Lockfile:** `.env.example` retains unused template variables (`GEMINI_API_KEY`, `APP_URL`), and `src/assets/images/` contains unreferenced image files. Dependencies are tracked in `bun.lock` without a `package-lock.json` (`npm audit` returns `ENOLOCK`, while `bun audit` inspects the lockfile).
-- **Missing Repository Artifacts:** No `.git` directory, `LICENSE` file, or editable UML diagram source files (`.puml`, `.mmd`, `.drawio`, `.excalidraw`) are currently present in the workspace.
+- **No Lockfile:** Dependency versions are not pinned by a committed lockfile.
+- **Hosting:** Deployed to InfinityFree at `https://aworldinprogress.ct.ws`; deployment is a manual upload of the `dist/` output.
 
 ### Items Requiring Further Investigation / Verification
 
-- **Media Licensing & Attribution:** Exact source citations and redistribution rights for third-party movie/anime promotional posters (`public/assets/media/`), Google Fonts license documentation, institutional/hobby photos, and owner-uploaded images have not yet been formally documented in a `LICENSE` or attribution manifest.
-- **Legacy Asset Cleanup Scope:** Whether unreferenced files in `src/assets/images/` and starter placeholders in `.env.example` should be removed prior to final grading/deployment requires confirmation.
+- **Media Licensing:** `docs/MEDIA_SOURCES.md` records sources and permission status; several third-party images have no confirmed permission.
+- **Content Ownership:** Project code and personal content are All rights reserved (`LICENSE`).
 - **Cross-Device Browser Verification:** While `App.tsx` pairs `scrollend` with a debounce/timeout fallback for smooth programmatic scrolling, real-device verification across older mobile WebKit/Chromium versions should be performed manually when testing changes.

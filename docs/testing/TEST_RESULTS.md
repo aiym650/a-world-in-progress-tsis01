@@ -1,3 +1,5 @@
+> **Status note (4 December 2026):** These results were recorded locally before deployment. Statements below about deployment or a second tester describe that earlier state. The site is now deployed at https://aworldinprogress.ct.ws; later checks are described in the project report.
+
 # Functional Test Results — A World in Progress
 
 **Course Context:** KBTU Software Engineering TSIS #01 — Task 6  
