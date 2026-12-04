@@ -1,48 +1,29 @@
 @startuml
 title Component Diagram - A World in Progress
-
 skinparam componentStyle rectangle
-skinparam backgroundColor #F7F1E9
+skinparam shadowing false
+skinparam backgroundColor #FFF8EF
 skinparam component {
-    BackgroundColor #E8DCCB
-    BorderColor #96765E
-    FontColor #59483D
+  BackgroundColor #FFE2C0
+  BorderColor #203957
+  FontColor #081632
 }
-
 actor Visitor
-
-package "A World in Progress Website" {
-
-    component "User Interface" as UI
-    component "Navigation Component" as NAV
-    component "Language Switcher" as LANG
-    component "Content Components" as CONTENT
-    component "Contact Component" as CONTACT
-    component "Style and Responsive Component" as STYLE
-
-    component "Home Page" as HOME
-    component "About Me" as ABOUT
-    component "Education" as EDU
-    component "Projects" as PROJECTS
-    component "Achievements" as ACH
-    component "Interests" as INTERESTS
-    component "Future Goals" as GOALS
-
-    UI --> NAV
-    UI --> LANG
-    UI --> CONTENT
-    UI --> CONTACT
-    UI --> STYLE
-
-    CONTENT --> HOME
-    CONTENT --> ABOUT
-    CONTENT --> EDU
-    CONTENT --> PROJECTS
-    CONTENT --> ACH
-    CONTENT --> INTERESTS
-    CONTENT --> GOALS
+package "Static website (React, runs in the browser)" {
+  component "Layout, Header, Footer" as LAYOUT
+  component "Page sections:\nHome, About Me, Education,\nBeyond the Basics, Achievements,\nFuture Goals, Contact" as SECTIONS
+  component "Language Context\nand translations (KZ, RU, EN)" as LANG
+  component "Music Player" as MUSIC
 }
-
-Visitor --> UI
-
+database "Browser localStorage" as STORE
+cloud "Apple iTunes" as APPLE
+cloud "Google Fonts" as FONTS
+Visitor --> LAYOUT
+LAYOUT --> SECTIONS
+LAYOUT --> LANG
+SECTIONS --> LANG
+SECTIONS --> MUSIC
+LANG --> STORE : saved language
+MUSIC --> APPLE : HTTPS previews
+LAYOUT ..> FONTS : fonts
 @enduml

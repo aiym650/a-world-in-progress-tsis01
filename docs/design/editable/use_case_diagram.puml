@@ -1,20 +1,20 @@
 @startuml
+title Use Case Diagram - A World in Progress
 left to right direction
-
+skinparam shadowing false
 actor Visitor
-
 rectangle "A World in Progress" {
-    usecase "View Home Page" as UC1
-    usecase "Read About Me" as UC2
-    usecase "View Education" as UC3
-    usecase "Explore Projects" as UC4
-    usecase "View Achievements" as UC5
-    usecase "Explore Interests" as UC6
-    usecase "View Future Goals" as UC7
-    usecase "Open Contact Links" as UC8
-    usecase "Switch Language\n(KZ / RU / EN)" as UC9
+  usecase "View Home" as UC1
+  usecase "Read About Me" as UC2
+  usecase "View education and courses" as UC3
+  usecase "Explore interests\n(Beyond the Basics)" as UC4
+  usecase "View achievements and projects" as UC5
+  usecase "View future goals" as UC6
+  usecase "Open contact links" as UC7
+  usecase "Switch language (KZ / RU / EN)" as UC8
+  usecase "Play music preview" as UC9
+  usecase "Read privacy statement" as UC10
 }
-
 Visitor --> UC1
 Visitor --> UC2
 Visitor --> UC3
@@ -23,6 +23,6 @@ Visitor --> UC5
 Visitor --> UC6
 Visitor --> UC7
 Visitor --> UC8
-Visitor --> UC9
-
+Visitor --> UC10
+UC9 .> UC4 : <<extend>>
 @enduml
